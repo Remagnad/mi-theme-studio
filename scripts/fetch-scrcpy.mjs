@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 const VERSION = '3.3.1';
 const ZIP_URL = `https://github.com/Genymobile/scrcpy/releases/download/v${VERSION}/scrcpy-win64-v${VERSION}.zip`;
 const ZIP_SHA256 = '4fcad494772a3ae5de9a133149f8856d2fc429b41795f7cf7c754e0c1bb6fbc0';
+const LINUX_SERVER_URL = `https://github.com/Genymobile/scrcpy/releases/download/v${VERSION}/scrcpy-server-v${VERSION}`;
+const LINUX_SERVER_SHA256 = 'a0f70b20aa4998fbf658c94118cd6c8dab6abbb0647a3bdab344d70bc1ebcbb8';
 const LICENSE_URL = `https://raw.githubusercontent.com/Genymobile/scrcpy/v${VERSION}/LICENSE`;
 const KEEP = [
   'scrcpy.exe',
@@ -33,8 +35,9 @@ const target = path.join(root, 'src-tauri', 'resources', 'scrcpy');
 const marker = path.join(target, 'VERSION');
 
 const current = await readFile(marker, 'utf8').catch(() => '');
-if (current.trim() === VERSION && (await stat(path.join(target, 'scrcpy.exe')).catch(() => null))) {
-  console.log(`scrcpy ${VERSION} already present`);
+const readyFile = process.platform === 'linux' ? 'scrcpy-server' : 'scrcpy.exe';
+if (current.trim() === VERSION && (await stat(path.join(target, readyFile)).catch(() => null))) {
+  console.log(`scrcpy ${VERSION} resources already present`);
   process.exit(0);
 }
 
@@ -42,6 +45,31 @@ async function download(url) {
   const response = await fetch(url, { redirect: 'follow' });
   if (!response.ok) throw new Error(`Download failed (${response.status}): ${url}`);
   return Buffer.from(await response.arrayBuffer());
+}
+
+if (process.platform === 'linux') {
+  console.log(`Fetching scrcpy server ${VERSION}…`);
+  const server = await download(LINUX_SERVER_URL);
+  const digest = createHash('sha256').update(server).digest('hex');
+  if (digest !== LINUX_SERVER_SHA256) throw new Error(`scrcpy server checksum mismatch: ${digest}`);
+
+  const license = await download(LICENSE_URL);
+  await rm(target, { recursive: true, force: true });
+  await mkdir(target, { recursive: true });
+  await writeFile(path.join(target, 'scrcpy-server'), server);
+  await writeFile(
+    path.join(target, 'NOTICE.txt'),
+    `scrcpy server ${VERSION} by Genymobile and contributors, ${LINUX_SERVER_URL}\\n` +
+      `Bundled unmodified. scrcpy and its server: Apache License 2.0.\\n\\n` +
+      license.toString('utf8'),
+  );
+  await writeFile(marker, VERSION + '\\n');
+  console.log(`scrcpy server ${VERSION} ready in ${path.relative(root, target)}`);
+  process.exit(0);
+}
+
+if (process.platform !== 'win32') {
+  throw new Error(`scrcpy resource staging is not configured for ${process.platform}.`);
 }
 
 console.log(`Fetching scrcpy ${VERSION}…`);
