@@ -48,6 +48,24 @@ pub fn bundled(resource_dir: &Path) -> Option<PathBuf> {
     path.is_file().then_some(path)
 }
 
+/// Find scrcpy in the app resources first, then in the host PATH.
+/// Linux AppImages ship the matching server JAR but use the host scrcpy client
+/// so its native SDL/FFmpeg dependencies come from the distribution.
+pub fn locate(resource_dir: Option<&Path>) -> Option<PathBuf> {
+    if let Some(resources) = resource_dir {
+        if let Some(path) = bundled(resources) {
+            return Some(path);
+        }
+    }
+
+    let name = exe_name();
+    std::env::var_os("PATH")
+        .into_iter()
+        .flat_map(|paths| std::env::split_paths(&paths).collect::<Vec<_>>())
+        .map(|dir| dir.join(name))
+        .find(|path| path.is_file())
+}
+
 pub fn bundled_version(resource_dir: &Path) -> Option<String> {
     std::fs::read_to_string(resource_dir.join("scrcpy").join("VERSION")).ok().map(|v| v.trim().to_string())
 }
