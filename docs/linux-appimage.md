@@ -27,7 +27,7 @@ Install Tauri's Linux build dependencies (Ubuntu/Debian):
 sudo apt-get update
 sudo apt-get install -y build-essential curl wget file libwebkit2gtk-4.1-dev \
   libgtk-3-dev libxdo-dev libssl-dev libayatana-appindicator3-dev \
-  librsvg2-dev patchelf squashfs-tools
+  librsvg2-dev patchelf
 ```
 
 Then build:
@@ -36,6 +36,7 @@ Then build:
 npm ci
 npm run typecheck
 npm test
+npm run fetch:scrcpy
 npm run test:rust
 npm run build:linux
 ```
