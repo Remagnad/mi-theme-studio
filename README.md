@@ -6,13 +6,13 @@
 
 **Design, inspect, preview and package MIUI / HyperOS themes on your desktop.**
 
-[![Latest release](https://img.shields.io/github/v/release/JMJAJ/mi-theme-studio?label=release&color=ff6a1a)](https://github.com/JMJAJ/mi-theme-studio/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/JMJAJ/mi-theme-studio/build-windows.yml?label=build)](https://github.com/JMJAJ/mi-theme-studio/actions/workflows/build-windows.yml)
-[![Downloads](https://img.shields.io/github/downloads/JMJAJ/mi-theme-studio/total?color=2ea44f)](https://github.com/JMJAJ/mi-theme-studio/releases)
+[![Latest release](https://img.shields.io/github/v/release/JMJAJ/mi-theme-studio?label=release&color=ff6a1a)](https://github.com/Remagnad/mi-theme-studio/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/JMJAJ/mi-theme-studio/build-windows.yml?label=build)](https://github.com/Remagnad/mi-theme-studio/actions/workflows/build-windows.yml)
+[![Downloads](https://img.shields.io/github/downloads/JMJAJ/mi-theme-studio/total?color=2ea44f)](https://github.com/Remagnad/mi-theme-studio/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20x86__64-0078d4)](#install)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
-[**Download**](https://github.com/JMJAJ/mi-theme-studio/releases/latest) ·
+[**Download**](https://github.com/Remagnad/mi-theme-studio/releases/latest) ·
 [Features](#features) ·
 [FAQ](#faq) ·
 [Keyboard shortcuts](#keyboard-shortcuts) ·
@@ -167,7 +167,7 @@ Linux x86_64 is available as an AppImage. macOS is not supported yet. On Linux, 
 **Prerequisites:** Node.js 22.12 or newer and Rust stable. Windows builds additionally need the MSVC toolchain, Visual Studio C++ build tools and WebView2 runtime. Linux AppImage builds need the Tauri GTK/WebKitGTK development packages (see [Linux build notes](docs/linux-appimage.md)).
 
 ```sh
-git clone https://github.com/JMJAJ/mi-theme-studio.git
+git clone https://github.com/Remagnad/mi-theme-studio.git
 cd mi-theme-studio
 npm install
 npm start            # development: Vite dev server + native app
@@ -252,7 +252,7 @@ docs/                    format notes, architecture, device and store notes
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Please open an [issue](https://github.com/JMJAJ/mi-theme-studio/issues) first for larger changes, and run `npm run typecheck`, `npm test` and `npm run test:rust` before submitting.
+Bug reports and pull requests are welcome. Please open an [issue](https://github.com/Remagnad/mi-theme-studio/issues) first for larger changes, and run `npm run typecheck`, `npm test` and `npm run test:rust` before submitting.
 
 ## License
 
@@ -260,6 +260,6 @@ Bug reports and pull requests are welcome. Please open an [issue](https://github
 
 You are free to use, modify and share Mi Theme Studio for any noncommercial purpose (personal use, hobby, research, education). When you share it or a derivative, keep the `Required Notice:` line from [LICENSE](LICENSE) and link to this project.
 
-**Commercial use needs permission.** If you want to make money from it (selling it, bundling it in a paid product or service, using it for paid work at a company), open an [issue](https://github.com/JMJAJ/mi-theme-studio/issues) or contact the author first to agree on a commercial license.
+**Commercial use needs permission.** If you want to make money from it (selling it, bundling it in a paid product or service, using it for paid work at a company), open an [issue](https://github.com/Remagnad/mi-theme-studio/issues) or contact the author first to agree on a commercial license.
 
 Versions released before this change (up to 0.5.22) were published under the MIT license, and copies already obtained under MIT stay under MIT.
