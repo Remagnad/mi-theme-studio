@@ -9,7 +9,7 @@
 [![Latest release](https://img.shields.io/github/v/release/JMJAJ/mi-theme-studio?label=release&color=ff6a1a)](https://github.com/JMJAJ/mi-theme-studio/releases/latest)
 [![Build](https://img.shields.io/github/actions/workflow/status/JMJAJ/mi-theme-studio/build-windows.yml?label=build)](https://github.com/JMJAJ/mi-theme-studio/actions/workflows/build-windows.yml)
 [![Downloads](https://img.shields.io/github/downloads/JMJAJ/mi-theme-studio/total?color=2ea44f)](https://github.com/JMJAJ/mi-theme-studio/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4)](#install)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20x86__64-0078d4)](#install)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
 [**Download**](https://github.com/JMJAJ/mi-theme-studio/releases/latest) ·
@@ -23,7 +23,7 @@
 
 ---
 
-Mi Theme Studio is a free, source-available **MIUI and HyperOS theme editor** for Windows: a theme maker and `.mtz` file editor for **Xiaomi, Redmi and POCO** phones. Open a theme, change its wallpapers, icons, lock screen, fonts and sounds, see the result on a phone frame or on your real phone, and export a package that is verified entry by entry.
+Mi Theme Studio is a free, source-available **MIUI and HyperOS theme editor** for Windows and Linux: a theme maker and `.mtz` file editor for **Xiaomi, Redmi and POCO** phones. Open a theme, change its wallpapers, icons, lock screen, fonts and sounds, see the result on a phone frame or on your real phone, and export a package that is verified entry by entry.
 
 Everything runs locally. Packages are edited in memory, saves are atomic and backed up, and files the editor does not understand are written back untouched.
 
@@ -38,12 +38,16 @@ Everything runs locally. Packages are edited in memory, saves are atomic and bac
 
 ## Install
 
-1. Open the [latest release](https://github.com/JMJAJ/mi-theme-studio/releases/latest).
-2. Download one of:
-   - **`Mi Theme Studio_<version>_x64-setup.exe`**: per-user installer, no administrator rights needed.
-   - **`Mi Theme Studio_<version>_x64-portable.zip`**: unzip and run `Mi Theme Studio.exe`, no setup.
+Open the [latest release](https://github.com/Remagnad/mi-theme-studio/releases/latest) and choose the package for your platform:
 
-**Requirements:** Windows 10 or 11 (64-bit) with the WebView2 runtime, which is preinstalled on current Windows. Phone features need USB debugging enabled; a copy of `adb` is bundled.
+- **Windows:** `Mi Theme Studio_<version>_x64-setup.exe` (per-user installer) or `Mi Theme Studio_<version>_x64-portable.zip`.
+- **Linux x86_64:** `Mi-Theme-Studio_<version>_x86_64.AppImage`. Make it executable with `chmod +x Mi-Theme-Studio_*.AppImage`, then run it.
+
+**Windows requirements:** Windows 10 or 11 (64-bit) with the WebView2 runtime. Phone features need USB debugging enabled; ADB is bundled.
+
+**Linux requirements:** x86_64 Linux with a working WebKitGTK 4.1 runtime and `adb` available on `PATH` (or selected in Settings). The AppImage includes the matching scrcpy server used by in-app streaming. The separate scrcpy desktop window is optional and uses a host `scrcpy` executable from `PATH`. Enable USB debugging on the phone.
+
+On systems without AppImage FUSE support, try `./Mi-Theme-Studio_*.AppImage --appimage-extract-and-run`.
 
 ## Features
 
@@ -130,7 +134,7 @@ It reads and writes the shared `.mtz` format used by MIUI and HyperOS, and warns
 Rooted phones get every part applied. On normal phones, the whole theme can be applied without root if the phone's factory Theme Manager build has the editor entry point (**Enable non-root apply**, then **Try on phone** or **Force apply**). If it does not, the experimental **Permanent apply (AOD)** can work on supported phones (the app checks for `com.miui.aod`, the settings provider and writable secure settings). Otherwise wallpapers, lock screens and sounds work through Theme Manager and other parts may be refused. The AOD path is device-specific, leaves AOD on a custom category and should be removed with **Remove AOD blocker** before switching approaches.
 
 **Does it work on macOS or Linux?**
-Not yet; current releases are Windows 10 / 11 only.
+Linux x86_64 is available as an AppImage. macOS is not supported yet. On Linux, install Android platform-tools so `adb` is on `PATH`; install `scrcpy` separately only if you want the external mirror window.
 
 ## Keyboard shortcuts
 
@@ -160,17 +164,18 @@ Not yet; current releases are Windows 10 / 11 only.
 
 ## Build from source
 
-**Prerequisites:** Node.js 22.12 or newer, Rust (stable, MSVC toolchain), Visual Studio C++ build tools, and the WebView2 runtime.
+**Prerequisites:** Node.js 22.12 or newer and Rust stable. Windows builds additionally need the MSVC toolchain, Visual Studio C++ build tools and WebView2 runtime. Linux AppImage builds need the Tauri GTK/WebKitGTK development packages (see [Linux build notes](docs/linux-appimage.md)).
 
 ```sh
 git clone https://github.com/JMJAJ/mi-theme-studio.git
 cd mi-theme-studio
 npm install
 npm start            # development: Vite dev server + native app
-npm run build:win    # release build: installer and portable zip in release/
+npm run build:win    # Windows installer and portable zip
+npm run build:linux  # Linux x86_64 AppImage
 ```
 
-`npm run build:win` bumps the patch version on every run so the installer always replaces the installed copy. Use `npm run version:bump minor` for a minor bump.
+`npm run build:win` bumps the patch version on every run so the installer always replaces the installed copy. Use `npm run version:bump minor` for a minor bump. `npm run build:linux` keeps the package version unchanged and writes the AppImage under `src-tauri/target/release/bundle/appimage/`.
 
 ### Tests
 
