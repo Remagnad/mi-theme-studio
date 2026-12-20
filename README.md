@@ -6,9 +6,10 @@
 
 **Design, inspect, preview and package MIUI / HyperOS themes on your desktop.**
 
-[![Latest release](https://img.shields.io/github/v/release/JMJAJ/mi-theme-studio?label=release&color=ff6a1a)](https://github.com/Remagnad/mi-theme-studio/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/JMJAJ/mi-theme-studio/build-windows.yml?label=build)](https://github.com/Remagnad/mi-theme-studio/actions/workflows/build-windows.yml)
-[![Downloads](https://img.shields.io/github/downloads/JMJAJ/mi-theme-studio/total?color=2ea44f)](https://github.com/Remagnad/mi-theme-studio/releases)
+[![Latest release](https://img.shields.io/github/v/release/Remagnad/mi-theme-studio?label=release&color=ff6a1a)](https://github.com/Remagnad/mi-theme-studio/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/Remagnad/mi-theme-studio/build-windows.yml?label=build)](https://github.com/Remagnad/mi-theme-studio/actions/workflows/build-windows.yml)
+[![Downloads](https://img.shields.io/github/downloads/Remagnad/mi-theme-studio/total?color=2ea44f)](https://github.com/Remagnad/mi-theme-studio/releases)
+[![Linux AppImage](https://img.shields.io/github/actions/workflow/status/Remagnad/mi-theme-studio/build-linux-appimage.yml?label=Linux%20AppImage)](https://github.com/Remagnad/mi-theme-studio/actions/workflows/build-linux-appimage.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20x86__64-0078d4)](#install)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
@@ -38,14 +39,14 @@ Everything runs locally. Packages are edited in memory, saves are atomic and bac
 
 ## Install
 
-Open the [latest release](https://github.com/Remagnad/mi-theme-studio/releases/latest) and choose the package for your platform:
+Open the [releases page](https://github.com/Remagnad/mi-theme-studio/releases) and choose the package for your platform:
 
 - **Windows:** `Mi Theme Studio_<version>_x64-setup.exe` (per-user installer) or `Mi Theme Studio_<version>_x64-portable.zip`.
 - **Linux x86_64:** `Mi-Theme-Studio_<version>_x86_64.AppImage`. Make it executable with `chmod +x Mi-Theme-Studio_*.AppImage`, then run it.
 
 **Windows requirements:** Windows 10 or 11 (64-bit) with the WebView2 runtime. Phone features need USB debugging enabled; ADB is bundled.
 
-**Linux requirements:** x86_64 Linux with a working WebKitGTK 4.1 runtime and `adb` available on `PATH` (or selected in Settings). The AppImage includes the matching scrcpy server used by in-app streaming. The separate scrcpy desktop window is optional and uses a host `scrcpy` executable from `PATH`. Enable USB debugging on the phone.
+**Linux requirements:** x86_64 Linux with a compatible glibc and `adb` available on `PATH` (or selected in Settings). The AppImage includes the matching scrcpy server used by in-app streaming. The separate scrcpy desktop window is optional and uses a host `scrcpy` executable from `PATH`. Enable USB debugging on the phone.
 
 On systems without AppImage FUSE support, try `./Mi-Theme-Studio_*.AppImage --appimage-extract-and-run`.
 
