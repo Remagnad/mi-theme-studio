@@ -2102,7 +2102,7 @@ fn mirror_status_of(state: &AppState) -> adb::mirror::MirrorStatus {
     }
     let resources = state.resource_dir.as_deref();
     adb::mirror::MirrorStatus {
-        available: resources.and_then(adb::mirror::bundled).is_some(),
+        available: adb::mirror::locate(resources).is_some(),
         running: guard.is_some(),
         serial: guard.as_ref().map(|m| m.serial.clone()),
         started_ms: guard.as_ref().map(|m| m.started_ms),
@@ -2119,11 +2119,8 @@ pub async fn mirror_status(app: AppHandle) -> AppResult<adb::mirror::MirrorStatu
 #[tauri::command]
 pub async fn mirror_start(app: AppHandle, serial: String, title: Option<String>) -> AppResult<adb::mirror::MirrorStatus> {
     blocking(app, move |state, app| {
-        let scrcpy = state
-            .resource_dir
-            .as_deref()
-            .and_then(adb::mirror::bundled)
-            .ok_or_else(|| AppError::not_found("The bundled scrcpy is missing. Reinstall Mi Theme Studio, or run `npm run fetch:scrcpy` in a development checkout."))?;
+        let scrcpy = adb::mirror::locate(state.resource_dir.as_deref())
+            .ok_or_else(|| AppError::not_found("scrcpy was not found. Install scrcpy and make sure it is available on PATH."))?;
         let adb = adb_for(state, app)?;
         lock(&state.mirror).take();
         let window_title = title.unwrap_or_else(|| format!("{serial} · Mi Theme Studio"));
