@@ -59,11 +59,11 @@ if (process.platform === 'linux') {
   await writeFile(path.join(target, 'scrcpy-server'), server);
   await writeFile(
     path.join(target, 'NOTICE.txt'),
-    `scrcpy server ${VERSION} by Genymobile and contributors, ${LINUX_SERVER_URL}\\n` +
-      `Bundled unmodified. scrcpy and its server: Apache License 2.0.\\n\\n` +
+    `scrcpy server ${VERSION} by Genymobile and contributors, ${LINUX_SERVER_URL}\n` +
+      `Bundled unmodified. scrcpy and its server: Apache License 2.0.\n\n` +
       license.toString('utf8'),
   );
-  await writeFile(marker, VERSION + '\\n');
+  await writeFile(marker, VERSION + '\n');
   console.log(`scrcpy server ${VERSION} ready in ${path.relative(root, target)}`);
   process.exit(0);
 }
